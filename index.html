@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SRASTI AND JAGRATI TRANSPORT SERVICE</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #eef3f8; color: #172554; }
+    header { background: #0756a5; color: white; text-align: center; padding: 24px 14px; }
+    header h1 { margin: 4px 0; font-size: 23px; }
+    header p { margin-bottom: 0; }
+    main { max-width: 480px; margin: 20px auto; padding: 0 14px; }
+    .card { background: white; padding: 20px; border-radius: 14px; box-shadow: 0 3px 12px #00000014; }
+    h2 { color: #0756a5; font-size: 21px; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, select { width: 100%; padding: 13px; margin-top: 7px; border: 1px solid #b8c2cc; border-radius: 8px; font-size: 16px; background: white; }
+    button { width: 100%; padding: 15px; margin-top: 20px; background: #07823c; color: white; border: 0; border-radius: 8px; font-size: 17px; font-weight: bold; }
+    #result { margin-top: 14px; line-height: 1.5; }
+    .note { color: #5b6470; font-size: 13px; margin-top: 16px; }
+    footer { text-align: center; padding: 20px; color: #596579; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SRASTI AND JAGRATI</h1>
+    <h1>TRANSPORT SERVICE</h1>
+    <p>ALL INDIA TRANSPORT BOOKING</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>🚚 गाड़ी बुक करें</h2>
+      <form id="bookingForm">
+        <label for="name">आपका नाम</label>
+        <input id="name" name="name" required placeholder="अपना नाम लिखें">
+
+        <label for="phone">मोबाइल नंबर</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric"
+               pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकों का नंबर">
+
+        <label for="pickup">गाड़ी कहाँ से चाहिए?</label>
+        <input id="pickup" name="pickup" required placeholder="Pickup स्थान">
+
+        <label for="drop">गाड़ी कहाँ भेजनी है?</label>
+        <input id="drop" name="drop" required placeholder="Drop स्थान">
+
+        <label for="vehicle">गाड़ी का प्रकार</label>
+        <select id="vehicle" name="vehicle" required>
+          <option value="">गाड़ी चुनें</option>
+          <option>छोटा हाथी</option>
+          <option>Pickup</option>
+          <option>Bolero Pickup</option>
+          <option>14 Feet Truck</option>
+          <option>17 Feet Truck</option>
+          <option>22 Feet Truck</option>
+          <option>अन्य गाड़ी</option>
+        </select>
+
+        <button type="submit">बुकिंग रिक्वेस्ट तैयार करें</button>
+      </form>
+      <div id="result" role="status"></div>
+      <p class="note">यह अभी शुरुआती डेमो है। इस फॉर्म से बुकिंग सर्वर, OTP, पेमेंट या ड्राइवर तक नहीं पहुँचती। इन्हें अगले चरण में सुरक्षित तरीके से जोड़ना होगा।</p>
+    </section>
+  </main>
+
+  <footer>© SRASTI AND JAGRATI TRANSPORT SERVICE</footer>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const pickup = document.getElementById("pickup").value.trim();
+      const drop = document.getElementById("drop").value.trim();
+      const vehicle = document.getElementById("vehicle").value;
+
+      document.getElementById("result").textContent =
+        "धन्यवाद " + name + "। आपका डेमो फॉर्म भर गया है। अभी यह असली बुकिंग नहीं भेजता।";
+    });
+  </script>
+</body>
+</html>
